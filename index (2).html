@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100914">
+<title>The Library of Seven Secrets</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#100914;--bg2:#190d20;--panel:#211329;--panel2:#2b1732;
+ --pink:#f29acb;--pink2:#d96eae;--pale:#ffd8ee;--gold:#e7c58b;
+ --muted:#c5aabd;--text:#fff3fb;--line:rgba(242,154,203,.22);
+ --shadow:0 20px 60px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#492343 0,#1b1022 38%,var(--bg) 75%);color:var(--text);font-family:'Vazirmatn',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:radial-gradient(#ffd8ee 1px,transparent 1px);background-size:47px 47px;animation:starDrift 35s linear infinite}
+@keyframes starDrift{to{background-position:180px 250px}}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.topbar{position:fixed;top:0;right:0;left:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(14px,4vw,48px);background:rgba(16,9,20,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-family:'DM Sans',sans-serif;direction:ltr;letter-spacing:1.5px;font-size:12px;color:var(--pale);font-weight:700}
+.top-actions{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);border-radius:30px;background:#28162d;color:var(--pale);padding:7px 12px;font-size:12px}
+.pill:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.progress-wrap{position:fixed;top:53px;left:0;right:0;height:3px;z-index:31;background:#2c1a31}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink2),var(--gold));transition:width .25s}
+main{padding-top:55px}
+section{padding:80px clamp(18px,6vw,90px);position:relative}
+.kicker{font-family:'DM Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--pink);font-size:11px;direction:ltr;text-align:center}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-weight:700}
+h2{font-size:clamp(26px,4vw,42px);text-align:center;margin:10px 0 14px}
+.lead{max-width:680px;margin:0 auto 35px;text-align:center;color:var(--muted);line-height:2;font-size:14px}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding-top:100px}
+.hero:after{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:#c64f9b;filter:blur(120px);opacity:.12;top:5%;left:50%;transform:translateX(-50%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:850px;animation:rise .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--gold);border:1px solid rgba(231,197,139,.35);padding:7px 14px;border-radius:30px;font-size:12px;background:rgba(231,197,139,.06)}
+.hero h1{font-family:'DM Sans','Vazirmatn',sans-serif;direction:ltr;font-size:clamp(37px,7vw,76px);line-height:1.06;margin:25px 0 15px;background:linear-gradient(120deg,#fff1fa,var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .fa-title{font-size:clamp(20px,3vw,27px);color:var(--pale);margin-bottom:15px}
+.hero p{color:var(--muted);line-height:2;max-width:600px;margin:0 auto 26px}
+.btn{border:0;border-radius:30px;padding:13px 24px;color:#271326;background:linear-gradient(110deg,#ffd8ee,#e88bbf 55%,#e7c58b);font-weight:800;box-shadow:0 8px 30px rgba(217,110,174,.22);transition:.25s}
+.btn.secondary{background:#2b1931;color:var(--pale);border:1px solid var(--line);box-shadow:none}
+.hero-art{margin:35px auto 0;width:min(330px,78vw);height:190px;position:relative}
+.moon{position:absolute;width:115px;height:115px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0fa,#efa4d0 55%,#a64c8c);box-shadow:0 0 70px #e58fc855;left:50%;top:10px;transform:translateX(-50%);animation:float 5s ease-in-out infinite}
+.book-float{position:absolute;font-size:38px;filter:drop-shadow(0 10px 15px #0008);animation:float 4s ease-in-out infinite}
+.book-float.one{left:10%;top:70px;transform:rotate(-18deg)}.book-float.two{right:10%;top:55px;animation-delay:-2s;transform:rotate(15deg)}
+@keyframes float{50%{transform:translateY(-13px)}}
+.section-head{margin-bottom:32px}
+.cat-intro{display:flex;justify-content:center;align-items:center;gap:18px;max-width:650px;margin:0 auto;background:linear-gradient(135deg,#29172f,#1c1124);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.cat-avatar{width:90px;height:90px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#67375c,#28142e);font-size:54px;animation:catBob 2.8s ease-in-out infinite;position:relative}
+.cat-avatar:after{content:"";position:absolute;width:10px;height:10px;background:var(--gold);border-radius:50%;right:12px;bottom:15px;box-shadow:0 0 12px var(--gold)}
+@keyframes catBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.speech{background:#f8d9ec;color:#4a2541;padding:13px 16px;border-radius:18px 18px 4px 18px;line-height:1.9;font-size:14px;position:relative;flex:1}
+.speech strong{color:#a63d7e}
+.castle-wrap{max-width:900px;margin:0 auto;padding:24px 12px 8px;border-radius:28px;background:linear-gradient(180deg,#291a35,#17101e);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.castle-title{text-align:center;color:var(--gold);font-size:13px;margin:0 0 20px}
+.castle{display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;padding:10px 0 25px}
+.roof{width:0;height:0;border-left:105px solid transparent;border-right:105px solid transparent;border-bottom:90px solid #6c3a69;filter:drop-shadow(0 0 12px #d77cb044);position:relative}
+.roof:after{content:"✦";position:absolute;top:35px;left:-8px;color:#ffe4a8;font-size:22px}
+.floor{width:min(78%,560px);min-height:57px;border:1px solid #80507c;border-radius:10px;background:linear-gradient(90deg,#39213e,#5a3155,#39213e);display:flex;align-items:center;justify-content:space-around;gap:7px;padding:9px 14px;box-shadow:inset 0 0 20px #0005;transition:.35s;position:relative}
+.floor:before,.floor:after{content:"";position:absolute;bottom:-7px;width:10px;height:7px;background:#a66a91}
+.floor:before{right:18px}.floor:after{left:18px}
+.floor.unlocked{border-color:var(--gold);box-shadow:0 0 20px #e7c58b25,inset 0 0 20px #e7c58b10}
+.floor.locked{filter:grayscale(.7);opacity:.55}
+.floor-label{font-size:12px;color:#ffe6f4;min-width:100px}
+.floor-num{font:11px 'DM Sans';color:var(--gold);direction:ltr}
+.window{width:24px;height:32px;border-radius:14px 14px 4px 4px;border:2px solid #d68bbd;background:#29162f;box-shadow:inset 0 0 8px #000}
+.unlocked .window{background:#f4b4d8;box-shadow:0 0 16px #f4a8d7;animation:windowGlow 2.5s infinite alternate}
+@keyframes windowGlow{to{box-shadow:0 0 25px #f4a8d7;background:#ffe4f3}}
+.castle-base{width:90%;height:13px;background:#4a2b4d;border-radius:50%;box-shadow:0 12px 25px #0008}
+.floor-note{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0}
+.chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1000px;margin:0 auto}
+.chapter{background:linear-gradient(145deg,#2b1933,#1b1123);border:1px solid var(--line);border-radius:22px;padding:20px;position:relative;overflow:hidden;min-height:180px;transition:.3s;cursor:pointer}
+.chapter:hover{transform:translateY(-6px);border-color:#e88bbf;box-shadow:0 15px 40px #0005}
+.chapter:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:var(--glow,#d96eae);filter:blur(55px);opacity:.17;left:-20px;bottom:-30px}
+.chapter-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chapter-icon{font-size:30px;filter:drop-shadow(0 4px 10px #0006)}
+.chapter-no{font:11px 'DM Sans';color:var(--gold);direction:ltr}
+.chapter h3{margin:12px 0 6px;font-size:17px;color:var(--pale)}
+.chapter p{font-size:12px;line-height:1.9;color:var(--muted);margin:0}
+.status{display:inline-block;margin-top:12px;font-size:11px;color:var(--pink)}
+.chapter.done{border-color:#e7c58b88;background:linear-gradient(145deg,#39243b,#21152a)}
+.crystal-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:25px auto 0}
+.crystal{width:42px;height:48px;display:grid;place-items:center;font-size:26px;opacity:.22;filter:grayscale(1);transition:.5s}
+.crystal.got{opacity:1;filter:none;animation:crystalPop .7s both;filter:drop-shadow(0 0 12px #f2a4d5)}
+@keyframes crystalPop{0%{transform:scale(.3) rotate(-40deg)}70%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1)}}
+.notebook{max-width:760px;margin:0 auto;background:linear-gradient(135deg,#3b203b,#21152b);border:1px solid #d7a1bd66;border-radius:24px;padding:24px;box-shadow:var(--shadow);position:relative}
+.notebook:before{content:"";position:absolute;inset:8px;border:1px solid #e7c58b44;border-radius:18px;pointer-events:none}
+.notebook h3{text-align:center;color:var(--gold);margin:0 0 18px}
+.note-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.note{padding:12px;border-radius:14px;background:#170f20;color:var(--muted);font-size:12px;line-height:1.8;border:1px solid var(--line)}
+.note b{color:var(--pale)}
+.gift-area{text-align:center;max-width:700px;margin:0 auto}
+.gift-box{font-size:100px;display:inline-block;filter:drop-shadow(0 15px 25px #0008);animation:giftFloat 3s ease-in-out infinite;cursor:pointer;transition:.3s}
+@keyframes giftFloat{50%{transform:translateY(-12px) rotate(3deg)}}
+.gift-box.open{animation:giftOpen .8s forwards}
+@keyframes giftOpen{to{transform:scale(1.3) rotate(-10deg);filter:drop-shadow(0 0 35px #f5a6d9)}}
+.final-letter{display:none;margin:25px auto 0;padding:25px;max-width:620px;text-align:right;background:linear-gradient(135deg,#ffe4f2,#f4c9df);color:#4b2743;border:2px solid #e7c58b;border-radius:20px;line-height:2.1;box-shadow:0 0 50px #e98dc955;animation:rise .7s both}
+.final-letter.show{display:block}
+footer{text-align:center;color:#8e7187;font-size:11px;padding:25px;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* overlays */
+.intro-screen{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 30%,#48203f,#180e20 65%,#0d0811);display:grid;place-items:center;padding:22px;transition:opacity .8s,visibility .8s}
+.intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{text-align:center;max-width:520px;animation:rise .8s both}
+.intro-cat{font-size:105px;display:block;animation:catIntro 1.8s ease-in-out infinite}
+@keyframes catIntro{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-15px) rotate(4deg)}}
+.intro-card h2{color:var(--pale);font-size:27px;margin:10px 0}
+.intro-card p{color:var(--muted);line-height:2;font-size:14px}
+.intro-small{font:10px 'DM Sans';letter-spacing:3px;color:var(--gold);direction:ltr;margin-bottom:12px}
+.modal{position:fixed;inset:0;z-index:80;background:#09060ccc;backdrop-filter:blur(10px);display:none;place-items:center;padding:18px}
+.modal.show{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-card{width:min(600px,100%);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#2a1832,#160e20);border:1px solid #d98dbb66;border-radius:25px;padding:25px;box-shadow:0 25px 80px #000a;position:relative}
+.close{position:absolute;left:16px;top:12px;background:#39213d;color:var(--pale);border:1px solid var(--line);border-radius:50%;width:34px;height:34px}
+.modal-kicker{font:10px 'DM Sans';color:var(--gold);letter-spacing:2px;direction:ltr}
+.modal-card h3{color:var(--pale);font-size:23px;margin:12px 0}
+.modal-card p{color:var(--muted);line-height:2;font-size:13px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.answer{border:1px solid var(--line);border-radius:14px;padding:13px;background:#26162e;color:var(--pale);transition:.2s}
+.answer:hover{border-color:var(--pink);background:#3a2040}
+.answer.correct{background:#244032;border-color:#84d5a5;color:#d9ffe5}
+.answer.wrong{background:#48202e;border-color:#e66a8b;color:#ffe2eb;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(5px)}50%{transform:translateX(-5px)}75%{transform:translateX(4px)}}
+.feedback{margin-top:16px;min-height:55px;display:flex;gap:12px;align-items:center;background:#f8d9ec;color:#4a2541;border-radius:16px;padding:10px 14px;line-height:1.7;font-size:13px}
+.feedback .mini-cat{font-size:34px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;z-index:120;background:#f8d9ec;color:#4a2541;border-radius:30px;padding:10px 18px;font-size:13px;transition:.3s;pointer-events:none;box-shadow:0 8px 30px #0007}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;z-index:110;top:-20px;width:9px;height:13px;pointer-events:none;animation:confettiFall linear forwards}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(800deg);opacity:.2}}
+.music-hint{font-size:11px;color:#b38da8;margin-top:12px}
+@media(max-width:650px){
+ section{padding:65px 17px}.chapters{grid-template-columns:1fr}.chapter{min-height:150px}
+ .cat-intro{align-items:flex-start}.cat-avatar{width:72px;height:72px;font-size:43px}
+ .note-list{grid-template-columns:1fr}.floor{width:94%;padding:8px}.floor-label{min-width:85px;font-size:10px}
+ .answers{grid-template-columns:1fr}.hero{min-height:88vh}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<audio id="siteMusic" preload="auto" autoplay>
+ <source src="Love%20is%20Blind%20(Feat.%20Jung%20Kook%20of%20BTS).mp3" type="audio/mpeg">
+</audio>
+<header class="topbar">
+ <div class="brand">THE SEVEN SECRETS</div>
+ <div class="top-actions">
+  <button class="pill" id="musicToggle" type="button">♫ آهنگ: روشن</button>
+  <button class="pill" id="bookJump" type="button">دفترچه‌ی من ✦</button>
+ </div>
+</header>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="intro-screen" id="intro">
+ <div class="intro-card">
+  <div class="intro-small">A LITTLE SURPRISE FOR YOU</div>
+  <span class="intro-cat">🐈</span>
+  <h2>اِهِم... تو همونی‌ای که منتظرش بودم؟</h2>
+  <p>سلاممم! من تافی‌ام؛ نگهبان این کتابخونه‌ی عجیب‌وغریب.<br>یه عالمه راز اینجا قایم شده و خب... انگار همه‌شون منتظر تو بودن.</p>
+  <button class="btn" id="enterBtn">خب، بزن بریم! ✨</button>
+  <div class="music-hint" id="musicHint">برای شروع ماجراجویی و پخش آهنگ، روی دکمه بزن.</div>
+ </div>
+</div>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">✦ A STORY MADE JUST FOR YOU ✦</div>
+  <h1>The Library of<br>Seven Secrets</h1>
+  <div class="fa-title">کتابخونه‌ی هفت راز</div>
+  <p>یه کتابخونه‌ی قدیمی، هفت تا راز قایم‌شده و یه پیشی که زیادی کنجکاوه!<br>فقط کافیه قدم به قدم جلو بری تا بفهمی اینجا چه خبره...</p>
+  <button class="btn" onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">بریم داخل کتابخونه</button>
+  <div class="hero-art"><div class="moon"></div><span class="book-float one">📖</span><span class="book-float two">🔮</span></div>
+ </div>
+</section>
+
+<section id="welcome" class="reveal">
+ <div class="section-head">
+  <div class="kicker">YOUR LITTLE GUIDE</div><h2>اول از همه، یه معرفی کوچولو</h2>
+  <p class="lead">قبل از اینکه بری سراغ رازها، بهتره با راهنمای اختصاصی‌ات آشنا شی. البته حواست باشه، خیلی هم جدی نگیرش!</p>
+ </div>
+ <div class="cat-intro">
+  <div class="cat-avatar">🐈</div>
+  <div class="speech"><strong>تافی:</strong> من تافی‌ام! اینجا هفت تا طبقه داره و هر طبقه یه راز. باید معماها رو حل کنی و کریستال‌ها رو جمع کنی. فقط لطفاً چیزی رو نشکن، صاحبخونه هنوز نفهمیده من اینجام! 😼</div>
+ </div>
+</section>
+
+<section id="castle" class="reveal">
+ <div class="section-head"><div class="kicker">THE OLD LIBRARY</div><h2>قلعه‌ی هفت طبقه</h2><p class="lead">هر طبقه که راز خودش رو لو بده، چراغ پنجره‌ش روشن می‌شه. فعلاً بیشترشون خوابن؛ بیدارشون کنیم؟</p></div>
+ <div class="castle-wrap">
+  <p class="castle-title">✦ نقشه‌ی کتابخونه ✦</p>
+  <div class="castle">
+   <div class="roof"></div>
+   <div class="floor locked" data-floor="6"><span class="floor-num">07</span><span class="floor-label">آخرین راز</span><i class="window"></i><i class="window"></i></div>
+   <div class="floor locked" data-floor="5"><span class="floor-num">06</span><span class="floor-label">رصدخونه‌ی ستاره‌ها</span><i class="window"></i><i class="window"></i></div>
+   <div class="floor locked" data-floor="4"><span class="floor-num">05</span><span class="floor-label">باغ آینه‌ها</span><i class="window"></i><i class="window"></i></div>
+   <div class="floor locked" data-floor="3"><span class="floor-num">04</span><span class="floor-label">قصر زیر آب</span><i class="window"></i><i class="window"></i></div>
+   <div class="floor locked" data-floor="2"><span class="floor-num">03</span><span class="floor-label">برج ساعت خاموش</span><i class="window"></i><i class="window"></i></div>
+   <div class="floor locked" data-floor="1"><span class="floor-num">02</span><span class="floor-label">جنگل زمزمه‌ها</span><i class="window"></i><i class="window"></i></div>
+   <div class="floor unlocked" data-floor="0"><span class="floor-num">01</span><span class="floor-label">دروازه‌ی فراموش‌شده</span><i class="window"></i><i class="window"></i></div>
+   <div class="castle-base"></div>
+  </div>
+  <p class="floor-note">با حل هر معما، پنجره‌ی طبقه‌ی مربوط به خودش روشن می‌شه.</p>
+ </div>
+</section>
+
+<section id="chapters" class="reveal">
+ <div class="section-head"><div class="kicker">SEVEN LITTLE MYSTERIES</div><h2>هفت تا راز منتظر توئن</h2><p class="lead">از اولی شروع کن و یکی‌یکی جلو برو. هر بار که یه معما رو درست جواب بدی، یه کریستال مال تو می‌شه.</p></div>
+ <div class="chapters" id="chapterGrid">
+  <article class="chapter" data-ch="0" style="--glow:#f08abb"><div class="chapter-top"><span class="chapter-icon">🚪</span><span class="chapter-no">SECRET 01</span></div><h3>دروازه‌ی فراموش‌شده</h3><p>سه نشونه‌ی قدیمی رو پیدا کن و قفل دروازه رو باز کن.</p><span class="status">قفلش منتظر توئه</span></article>
+  <article class="chapter" data-ch="1" style="--glow:#8bcf9b"><div class="chapter-top"><span class="chapter-icon">🌲</span><span class="chapter-no">SECRET 02</span></div><h3>جنگل زمزمه‌ها</h3><p>رد پنجه‌ها رو دنبال کن و برگ نقره‌ای رو پیدا کن.</p><span class="status">هنوز کشف نشده</span></article>
+  <article class="chapter" data-ch="2" style="--glow:#7db9ed"><div class="chapter-top"><span class="chapter-icon">🕰️</span><span class="chapter-no">SECRET 03</span></div><h3>برج ساعت‌های خاموش</h3><p>چرخ‌دنده‌ها رو سر جاشون بذار تا ساعت دوباره راه بیفته.</p><span class="status">هنوز کشف نشده</span></article>
+  <article class="chapter" data-ch="3" style="--glow:#55c8c4"><div class="chapter-top"><span class="chapter-icon">🫧</span><span class="chapter-no">SECRET 04</span></div><h3>قصر زیر آب</h3><p>سنگ‌های رنگی رو جور کن و صندوق مرواریدی رو باز کن.</p><span class="status">هنوز کشف نشده</span></article>
+  <article class="chapter" data-ch="4" style="--glow:#b28be7"><div class="chapter-top"><span class="chapter-icon">🪞</span><span class="chapter-no">SECRET 05</span></div><h3>باغ آینه‌ها</h3><p>آینه‌ی واقعی رو پیدا کن؛ همه‌شون که راست نمی‌گن!</p><span class="status">هنوز کشف نشده</span></article>
+  <article class="chapter" data-ch="5" style="--glow:#e9c47d"><div class="chapter-top"><span class="chapter-icon">🌌</span><span class="chapter-no">SECRET 06</span></div><h3>رصدخانه‌ی ستاره‌ها</h3><p>ستاره‌ها رو به هم وصل کن تا مسیر آخر معلوم بشه.</p><span class="status">هنوز کشف نشده</span></article>
+  <article class="chapter" data-ch="6" style="--glow:#f5e8ff;grid-column:1/-1"><div class="chapter-top"><span class="chapter-icon">🔐</span><span class="chapter-no">SECRET 07</span></div><h3>آخرین راز</h3><p>شش کریستال قبلی رو کنار هم بذار و درِ اتاق مخفی رو باز کن. تافی هم یه چیزی برای گفتن داره...</p><span class="status">تا اینجا راه داری!</span></article>
+ </div>
+ <div class="crystal-row" id="crystalRow" aria-label="هفت کریستال"><span class="crystal">💗</span><span class="crystal">💚</span><span class="crystal">💙</span><span class="crystal">🩵</span><span class="crystal">💜</span><span class="crystal">💛</span><span class="crystal">🤍</span></div>
+</section>
+
+<section id="notebook" class="reveal">
+ <div class="section-head"><div class="kicker">YOUR JOURNAL</div><h2>دفترچه‌ی رازها</h2><p class="lead">هرچی پیدا کنی اینجا می‌مونه؛ سرنخ‌ها، یادداشت‌های تافی و کریستال‌هایی که جمع کردی.</p></div>
+ <div class="notebook">
+  <h3>📔 The Book of Secrets</h3>
+  <div class="note-list">
+   <div class="note"><b>راهنمای تافی:</b><br>هر طبقه یه نشونه داره. خوب نگاه کن، جواب‌ها معمولاً جلوی چشمته!</div>
+   <div class="note"><b>قانون اول:</b><br>برای رفتن به راز بعدی، باید راز قبلی رو حل کنی.</div>
+   <div class="note"><b>راز تافی:</b><br>یه نامه‌ی قدیمی پیش منه... ولی تا وقتی هر هفت کریستال رو نداشته باشی، نمی‌تونم نشونت بدم.</div>
+   <div class="note"><b>پیشرفت تو:</b><br><span id="progressText">هنوز ماجراجویی رو شروع نکردی.</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="ending" class="reveal">
+ <div class="section-head"><div class="kicker">THE FINAL ROOM</div><h2>اتاقی که فقط برای تو باز می‌شه</h2><p class="lead" id="endingLead">وقتی هر هفت کریستال رو جمع کردی، این اتاق بالاخره راز آخرش رو نشون می‌ده.</p></div>
+ <div class="gift-area">
+  <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="جعبه‌ی هدیه">🎁</div>
+  <p id="giftHint" style="color:var(--muted);font-size:13px">فعلاً قفله! اول باید هفت کریستال رو پیدا کنی.</p>
+  <div class="final-letter" id="finalLetter">
+   <h3 style="text-align:center">برای تو، از تهِ دل 💗</h3>
+   <p>خب... بالاخره رسیدی اینجا! اگه تا این مرحله اومدی، یعنی با حوصله همه‌ی رازها رو یکی‌یکی پیدا کردی؛ حتی وقتی تافی هی وسط راه شیطنت می‌کرد.</p>
+   <p>راستش این کتابخونه از اول هم فقط درباره‌ی معماها نبود. هر طبقه یه بهونه بود که آخرش به اینجا برسی؛ به یه سورپرایز کوچیک که با کلی ذوق برات آماده شده.</p>
+   <p>می‌خواستم یه چیزی داشته باشی که وقتی بازش می‌کنی، بدونی یکی به فکرته و برای خوشحال کردنت وقت گذاشته. تولدت مبارک، یورام. امیدوارم سال جدید زندگیت پر از اتفاقای قشنگ و دلِ آروم باشه.</p>
+   <p style="text-align:left;color:#9b477e">با کلی ذوق،<br>لیام</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Made with a little magic, a lot of pink, and one very nosy cat. ✦</footer>
+
+<div class="modal" id="puzzleModal" role="dialog" aria-modal="true">
+ <div class="modal-card">
+  <button class="close" id="closeModal" aria-label="بستن">×</button>
+  <div class="modal-kicker" id="modalKicker">SECRET 01</div>
+  <h3 id="modalTitle"></h3>
+  <p id="modalStory"></p>
+  <p id="modalQuestion" style="color:var(--pale);font-weight:700"></p>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"><span class="mini-cat">🐈</span><span>تافی: خب خب، ببینم چی بلدی!</span></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const chapters=[
+ {title:"دروازه‌ی فراموش‌شده",story:"جلوی یه در بزرگ وایسادی. سه تا نشونه روش حک شده و قفلش تکون نمی‌خوره. تافی دمش رو تکون می‌ده و می‌گه: «فکر کنم جواب خیلی دور از ذهن نباشه!»",q:"کدوم یکی از اینا معمولاً در رو باز می‌کنه؟",a:["کلید","قاشق","برگ","شمع"],correct:0,win:"آفرین! اولین در باز شد. دیدی اون‌قدرها هم سخت نبود؟",crystal:"💗"},
+ {title:"جنگل زمزمه‌ها",story:"بین درخت‌ها رد پنجه‌های کوچیکی دیده می‌شه. آخر مسیر یه برگ نقره‌ای برق می‌زنه.",q:"برای پیدا کردن مسیر، بهتره دنبال چی بری؟",a:["رد پنجه‌ها","ابرها","صدای زنگ گوشی","سنگ‌های کفش"],correct:0,win:"آفرین! برگ نقره‌ای مال توئه. فقط لطفاً به درختا نگو تافی گم شده بود!",crystal:"💚"},
+ {title:"برج ساعت‌های خاموش",story:"یه ساعت بزرگ وایساده و چرخ‌دنده‌هاش از حرکت افتادن. تافی با پنجه‌ش به عقربه‌ها اشاره می‌کنه.",q:"کدوم وسیله کمک می‌کنه ساعت دوباره کار کنه؟",a:["چرخ‌دنده","گل","مروارید","آینه"],correct:0,win:"درست گفتی! ساعت دوباره راه افتاد. تافی هم ادعا می‌کنه خودش تعمیرش کرده!",crystal:"💙"},
+ {title:"قصر زیر آب",story:"یه صندوق صدفی جلوت قرار داره. روی درش سه جای خالی با رنگ‌های مختلفه.",q:"مروارید معمولاً توی کجا پیدا می‌شه؟",a:["داخل صدف","روی شاخه","توی ساعت","زیر بالش"],correct:0,win:"آفرین! صندوق باز شد و مروارید درخشید. چه انتخاب خوبی!",crystal:"🩵"},
+ {title:"باغ آینه‌ها",story:"دور تا دورت آینه‌ست؛ بعضی تصویرها رو برعکس نشون می‌دن و یکی‌شون راه واقعی رو پنهون کرده.",q:"آینه تصویر رو چطور نشون می‌ده؟",a:["وارونه از چپ و راست","با صدای بلند","به رنگ سبز","بدون تصویر"],correct:0,win:"پیداش کردی! تافی می‌گه از اول هم بهت اعتماد داشته... تقریباً!",crystal:"💜"},
+ {title:"رصدخانه‌ی ستاره‌ها",story:"سقف رصدخونه پر از نقطه‌های نورانیه. باید صورت فلکی رو پیدا کنی تا مسیر آخر روشن بشه.",q:"برای دیدن ستاره‌ها توی آسمون شب از چی استفاده می‌کنن؟",a:["تلسکوپ","چتر","قطب‌نما","ساعت شنی"],correct:0,win:"ستاره‌ی کریستالی روشن شد! فقط یه راز دیگه مونده.",crystal:"💛"},
+ {title:"آخرین راز",story:"شش کریستال توی دستته و درِ اتاق مخفی درست جلوت باز و بسته می‌شه. تافی این بار جدی‌تر از همیشه نگاهت می‌کنه.",q:"برای باز شدن اتاق مخفی، چند کریستال باید کنار هم بذاری؟",a:["شش تا","سه تا","چهارتا","هفت تا"],correct:3,win:"همه‌ی هفت کریستال کنار هم قرار گرفتن! در باز شد... و تافی بالاخره می‌تونه نامه‌ی قدیمی رو بهت بده.",crystal:"🤍"}
+];
+let completed=JSON.parse(localStorage.getItem("sevenSecretsDone")||"[]");
+let activeChapter=0;
+const $=id=>document.getElementById(id);
+const music=$("siteMusic");
+music.volume=.55;
+function tryMusic(){music.play().then(()=>{$("musicToggle").textContent="♫ آهنگ: روشن";$("musicHint").textContent="آهنگ پخش شد؛ بریم؟"}).catch(()=>{$("musicHint").textContent="اگه آهنگ خودکار پخش نشد، با همین دکمه‌ی ورود شروع می‌شه.";$("musicToggle").textContent="♫ پخش آهنگ"});}
+window.addEventListener("load",()=>{tryMusic();updateProgress();});
+$("enterBtn").addEventListener("click",()=>{tryMusic();$("intro").classList.add("hide");setTimeout(()=>$("welcome").scrollIntoView({behavior:"smooth"}),300);});
+$("musicToggle").addEventListener("click",()=>{if(music.paused){music.play().then(()=>$("musicToggle").textContent="♫ آهنگ: روشن").catch(()=>toast("فایل آهنگ پیدا نشد؛ اسم فایل رو چک کن."));}else{music.pause();$("musicToggle").textContent="♫ آهنگ: خاموش";}});
+$("bookJump").addEventListener("click",()=>$("notebook").scrollIntoView({behavior:"smooth"}));
+function isUnlocked(i){return i===0||completed.includes(i-1);}
+function updateProgress(){
+ document.querySelectorAll(".chapter").forEach(card=>{let i=+card.dataset.ch;let done=completed.includes(i);card.classList.toggle("done",done);card.querySelector(".status").textContent=done?"✦ این راز رو حل کردی":(isUnlocked(i)?"آماده‌ای؟ بزن روش!":"اول راز قبلی رو حل کن")});
+ document.querySelectorAll(".floor").forEach(f=>{let i=+f.dataset.floor;f.classList.toggle("unlocked",i===0||completed.includes(i-1));f.classList.toggle("locked",!(i===0||completed.includes(i-1)));if(completed.includes(i))f.classList.add("unlocked")});
+ document.querySelectorAll(".crystal").forEach((c,i)=>c.classList.toggle("got",completed.includes(i)));
+ $("progressText").textContent=`${completed.length} تا از ۷ راز رو حل کردی. ${completed.length===7?"همه‌شون! وقت سورپرایزه.":"ادامه بده، داری عالی پیش می‌ری!"}`;
+ $("endingLead").textContent=completed.length===7?"همه‌ی کریستال‌ها جمع شدن؛ اتاق مخفی منتظرته.":"وقتی هر هفت کریستال رو جمع کردی، این اتاق بالاخره راز آخرش رو نشون می‌ده.";
+ if(completed.length===7){$("giftHint").textContent="همه‌ی کریستال‌ها رو پیدا کردی! روی جعبه بزن تا بازش کنی."; $("giftBox").style.cursor="pointer";}
+}
+document.querySelectorAll(".chapter").forEach(card=>card.addEventListener("click",()=>openChapter(+card.dataset.ch)));
+function openChapter(i){
+ if(completed.includes(i)){toast("این راز رو قبلاً حل کردی؛ برو سراغ بعدی!");return;}
+ if(!isUnlocked(i)){toast("اول باید راز قبلی رو حل کنی!");return;}
+ activeChapter=i;let c=chapters[i];
+ $("modalKicker").textContent=`SECRET 0${i+1}`;$("modalTitle").textContent=c.title;$("modalStory").textContent=c.story;$("modalQuestion").textContent=c.q;
+ $("answers").innerHTML="";c.a.forEach((answer,index)=>{let b=document.createElement("button");b.className="answer";b.textContent=answer;b.addEventListener("click",()=>chooseAnswer(index,b));$("answers").appendChild(b);});
+ $("feedback").innerHTML='<span class="mini-cat">🐈</span><span>تافی: خب خب، ببینم چی بلدی!</span>';
+ $("puzzleModal").classList.add("show");
+}
+function chooseAnswer(index,button){
+ const c=chapters[activeChapter];let buttons=[...$("answers").children];
+ buttons.forEach(b=>b.disabled=true);
+ if(index===c.correct){
+  button.classList.add("correct");
+  $("feedback").innerHTML=`<span class="mini-cat">🐈</span><span>تافی: ${c.win}</span>`;
+  if(!completed.includes(activeChapter)){completed.push(activeChapter);completed.sort((a,b)=>a-b);localStorage.setItem("sevenSecretsDone",JSON.stringify(completed));}
+  confetti();updateProgress();setTimeout(()=>{$("puzzleModal").classList.remove("show");toast("یه کریستال جدید پیدا کردی! ✨");},1900);
+ }else{
+  button.classList.add("wrong");
+  $("feedback").innerHTML='<span class="mini-cat">🐈</span><span>تافی: نههه! این یکی نبود 😹 یه بار دیگه امتحان کن.</span>';
+  setTimeout(()=>{buttons.forEach(b=>{b.disabled=false;b.classList.remove("wrong")});},650);
+ }
+}
+$("closeModal").addEventListener("click",()=>$("puzzleModal").classList.remove("show"));
+$("puzzleModal").addEventListener("click",e=>{if(e.target===$("puzzleModal"))$("puzzleModal").classList.remove("show");});
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2300);}
+function confetti(){for(let i=0;i<75;i++){let p=document.createElement("i");p.className="confetti";p.style.left=Math.random()*100+"vw";p.style.background=["#f29acb","#e7c58b","#fff0fa","#a9d8c0","#bca0e8"][i%5];p.style.animationDuration=(2+Math.random()*2)+"s";p.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),4500);}}
+function openGift(){if(completed.length<7){toast("هنوز همه‌ی کریستال‌ها رو جمع نکردی!");return;}$("giftBox").classList.add("open");setTimeout(()=>$("finalLetter").classList.add("show"),450);confetti();$("giftHint").textContent="تادااا! سورپرایزت اینجاست 💗";}
+$("giftBox").addEventListener("click",openGift);$("giftBox").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openGift();}});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+window.addEventListener("scroll",()=>{let max=document.documentElement.scrollHeight-innerHeight;$("progressBar").style.width=(max>0?scrollY/max*100:0)+"%";});
+updateProgress();
+</script>
+</body>
+</html>
