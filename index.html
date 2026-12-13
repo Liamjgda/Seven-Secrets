@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce8">
+<title>کتابخانه‌ی هفت راز | The Library of Seven Secrets</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+:root{--pink:#f5cbdc;--pink2:#fbeaf1;--rose:#c8799c;--deep:#75445d;--cream:#fff8f1;--gold:#d7ad61;--ink:#62475a;--mint:#c9e8d8;--shadow:0 18px 55px #87546b20}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#fff8f5;color:var(--ink);font-family:Vazirmatn,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}a{color:inherit}.grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;right:0;height:4px;width:0;background:linear-gradient(90deg,#d9a8c0,#e6c77e);z-index:30;transition:width .15s}
+.topbar{position:fixed;z-index:25;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border:1px solid #fff9;border-radius:22px;background:#fff9f0c9;backdrop-filter:blur(14px);box-shadow:0 8px 28px #82556a12}
+.brand{font-family:"Cormorant Garamond",serif;letter-spacing:1px;color:#86536c;font-size:17px;direction:ltr}.top-actions{display:flex;gap:7px}.tiny{border:1px solid #e8cbd8;background:#fff9f7;color:#895a70;border-radius:999px;padding:7px 11px;font-size:12px}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;padding:100px 20px 70px;background:radial-gradient(ellipse at 50% 30%,#fff8f4 0,#f8dce8 47%,#efc8da 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff5 0%,transparent 45%,#fff5 100%);pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(1px);background:#fff8;box-shadow:0 0 55px #fff9;animation:float 7s ease-in-out infinite}.orb.o1{width:160px;height:160px;top:13%;left:9%}.orb.o2{width:85px;height:85px;bottom:18%;right:12%;animation-delay:-2s}.orb.o3{width:45px;height:45px;top:24%;right:20%;animation-delay:-4s}
+.hero-inner{position:relative;z-index:2;text-align:center;max-width:900px;animation:rise 1.3s both}.eyebrow{letter-spacing:4px;text-transform:uppercase;font:600 12px "Cormorant Garamond",serif;color:#a66b86;direction:ltr}
+h1{font-size:clamp(35px,7vw,72px);line-height:1.35;margin:14px 0;color:#7a4c63;font-weight:700;text-shadow:0 3px 0 #fff8}
+.subtitle{font-size:clamp(14px,2.4vw,18px);line-height:2;color:#8c6477;max-width:620px;margin:0 auto 25px}
+.castle-wrap{width:min(560px,90vw);height:300px;margin:0 auto 20px;position:relative;filter:drop-shadow(0 22px 18px #98617a2b);animation:castleFloat 6s ease-in-out infinite}
+.castle{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:84%;height:190px;background:linear-gradient(135deg,#fff7ed,#eac4d5);border:4px solid #fff6;border-radius:16px 16px 8px 8px;box-shadow:inset 0 0 0 5px #dcaec3}
+.tower{position:absolute;bottom:100px;width:95px;height:170px;background:linear-gradient(90deg,#e9bfd1,#fff0e9 55%,#dbaec4);border:4px solid #fff8;border-radius:48px 48px 5px 5px}.tower:before{content:"";position:absolute;top:-42px;left:-9px;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:48px solid #c887a6}.tower.left{left:5%}.tower.right{right:5%;height:195px;bottom:100px}.tower.center{left:50%;transform:translateX(-50%);bottom:100px;height:230px;width:110px}
+.roof{position:absolute;top:-58px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:62px solid transparent;border-right:62px solid transparent;border-bottom:70px solid #bd7898}
+.window{position:absolute;width:24px;height:39px;border-radius:14px 14px 4px 4px;background:linear-gradient(#ffe8a6,#f3bd72);border:3px solid #fff9;box-shadow:0 0 20px #ffe6a1;animation:windowGlow 3s ease-in-out infinite alternate}.w1{left:18%;top:38%}.w2{left:47%;top:27%}.w3{right:18%;top:38%}.door{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:58px;height:91px;border-radius:30px 30px 0 0;background:linear-gradient(90deg,#8b5a72,#c68ba6);border:4px solid #fbe8ee}.door:after{content:"✦";position:absolute;top:42%;right:9px;color:#f8d994}
+.flag{position:absolute;top:-28px;left:50%;width:30px;height:50px;background:#d78ead;clip-path:polygon(0 0,100% 0,100% 75%,50% 55%,0 75%)}
+.btn{border:0;border-radius:999px;padding:13px 25px;background:linear-gradient(135deg,#c77f9f,#a75f82);color:white;box-shadow:0 10px 24px #a45d803d;transition:.3s;display:inline-flex;align-items:center;gap:9px}.btn:hover{transform:translateY(-3px);box-shadow:0 15px 28px #a45d8048}.btn.secondary{background:#fff9f5;color:#8b5b72;border:1px solid #e9cbd8;box-shadow:none}
+.scrollhint{margin-top:24px;font-size:12px;color:#a16f86;animation:bob 1.8s infinite}.scrollhint span{display:block;font-size:23px}
+section{position:relative;padding:100px 20px;overflow:hidden}.section-inner{width:min(1050px,100%);margin:auto}.section-kicker{font:600 12px "Cormorant Garamond",serif;letter-spacing:3px;color:#bc86a0;text-align:center;direction:ltr}.section-title{text-align:center;font-size:clamp(26px,4vw,42px);color:#80536a;margin:8px 0 14px}.section-desc{text-align:center;max-width:650px;margin:0 auto 38px;line-height:2;color:#98788a;font-size:14px}
+.intro{background:linear-gradient(180deg,#fff8f5,#fff0f5)}.letter-card{max-width:740px;margin:auto;padding:28px 30px;border-radius:26px;background:linear-gradient(145deg,#fffdf9,#fff0f5);border:1px solid #f0d7e2;box-shadow:var(--shadow);position:relative;transform:rotate(-.4deg)}.letter-card:before{content:"✧";position:absolute;top:12px;left:18px;color:#d9b66f;font-size:26px}.letter-card p{line-height:2.2;margin:0 0 10px}.letter-sign{text-align:left;color:#b27693;margin-top:18px}
+.guide-row{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px auto 0;max-width:650px}.cat{width:100px;height:95px;position:relative;flex:none;filter:drop-shadow(0 9px 7px #80505a30);animation:catBob 3s ease-in-out infinite}.cat .body{position:absolute;bottom:4px;left:18px;width:66px;height:58px;border-radius:48% 48% 42% 42%;background:linear-gradient(140deg,#ffc47c,#d9823e);box-shadow:inset -8px -5px 0 #b96c36}.cat .head{position:absolute;top:4px;left:22px;width:60px;height:56px;border-radius:48%;background:linear-gradient(135deg,#ffc77f,#df8a45);z-index:2}.ear{position:absolute;top:-8px;width:25px;height:28px;background:#df8a45;clip-path:polygon(50% 0,100% 100%,0 100%)}.ear:after{content:"";position:absolute;inset:7px 6px 3px;background:#eaa0a0;clip-path:inherit}.ear.e1{left:0;transform:rotate(-15deg)}.ear.e2{right:0;transform:rotate(15deg)}.eye{position:absolute;top:24px;width:7px;height:10px;border-radius:50%;background:#503b39;animation:blink 5s infinite}.eye.eleft{left:17px}.eye.eright{right:17px}.muzzle{position:absolute;top:36px;left:25px;width:11px;height:8px;border-radius:50%;background:#f8d6c6}.nose{position:absolute;top:34px;left:29px;width:6px;height:5px;background:#a95e64;clip-path:polygon(50% 100%,0 0,100% 0)}.collar{position:absolute;z-index:3;top:54px;left:30px;width:43px;height:8px;border-radius:10px;background:#d6ad56;transform:rotate(-5deg)}.bell{position:absolute;top:58px;left:48px;width:11px;height:12px;background:radial-gradient(circle at 30% 25%,#fff0ad,#c99537);border-radius:50%;z-index:4}.tail{position:absolute;right:0;bottom:15px;width:36px;height:42px;border:9px solid #df8b45;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(20deg);animation:tail 2s ease-in-out infinite;z-index:-1}
+.guide-text{background:#fffaf6;border:1px solid #f0d9e3;border-radius:18px;padding:14px 18px;line-height:1.9;box-shadow:0 8px 25px #9a668019;font-size:13px;position:relative}.guide-text:after{content:"";position:absolute;right:-8px;top:25px;border-width:8px 0 8px 9px;border-style:solid;border-color:transparent transparent transparent #fffaf6}
+.castle-map{background:radial-gradient(ellipse at 50% 45%,#fff8f0,#f7dce8 80%)}.floors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:760px;margin:auto}.floor{background:#fffaf7cc;border:1px solid #efd4df;border-radius:20px;padding:17px;display:flex;align-items:center;gap:13px;box-shadow:0 8px 24px #9a668015;transition:.35s;cursor:pointer;text-align:right}.floor:hover{transform:translateY(-5px) scale(1.01);box-shadow:var(--shadow)}.floor .sigil{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#f9e3ec,#fff);font-size:22px;box-shadow:inset 0 0 0 1px #edcfdb}.floor strong{display:block;color:#80546a;font-size:14px}.floor small{color:#aa8797}.floor.locked{opacity:.55;filter:saturate(.6)}.floor.done{border-color:#d6b66e;background:#fffaf0}.floor.done .sigil{background:#f8e9bd}
+.chapters{background:linear-gradient(180deg,#fff8f5,#fdf0f5)}.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.chapter{position:relative;min-height:240px;padding:25px;border-radius:24px;background:linear-gradient(145deg,#fffdf9,#fbeaf1);border:1px solid #efd7e1;box-shadow:0 10px 30px #96647a13;overflow:hidden;transition:.45s}.chapter:before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#f5d6e4;opacity:.35;left:-55px;top:-55px;transition:.6s}.chapter:hover:before{transform:scale(1.5)}.chapter>*{position:relative}.chapter-num{font:700 12px "Cormorant Garamond",serif;letter-spacing:2px;color:#bf8aa2;direction:ltr}.chapter h3{margin:8px 0;color:#80536a;font-size:20px}.chapter p{font-size:13px;line-height:1.9;color:#9a7a8b;min-height:48px}.chapter .chapter-icon{font-size:34px;float:left;filter:drop-shadow(0 4px 5px #b37a9225)}.chapter .btn{padding:9px 17px;font-size:12px}.chapter.locked{opacity:.62}.chapter.locked .btn{background:#c9b5bf;box-shadow:none;cursor:not-allowed}.crystal{display:inline-grid;place-items:center;margin-right:8px;width:22px;height:22px;clip-path:polygon(50% 0,90% 25%,80% 80%,50% 100%,20% 80%,10% 25%);background:var(--crystal,#eaa8c7);color:white;font-size:12px;vertical-align:middle}
+.notebook{background:#f9e4ed}.book{max-width:800px;margin:auto;border-radius:28px;padding:28px;background:linear-gradient(145deg,#f5cbdc,#fff1f4);box-shadow:0 20px 50px #925b7424;border:1px solid #fff;position:relative}.book:before{content:"";position:absolute;inset:12px;border:1px solid #fff9;border-radius:20px;pointer-events:none}.book-top{text-align:center;color:#87566f;font-family:"Cormorant Garamond",serif;letter-spacing:2px;direction:ltr;font-size:23px}.book-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:25px 0 12px}.gem{aspect-ratio:1;border-radius:12px;background:#fff8f8;display:grid;place-items:center;color:#c5a5b3;border:1px solid #ead0db;font-size:21px;transition:.4s}.gem.found{background:var(--gem);color:white;box-shadow:0 0 22px color-mix(in srgb,var(--gem),transparent 45%);transform:translateY(-4px)}.book-note{text-align:center;font-size:12px;color:#966e82}
+.final{background:radial-gradient(ellipse at 50% 50%,#fff5f5,#f1cddd)}.giftbox{width:190px;height:170px;margin:25px auto;position:relative;cursor:pointer;filter:drop-shadow(0 15px 15px #86526a35);animation:giftFloat 3s ease-in-out infinite}.gift-base{position:absolute;bottom:0;left:12px;width:166px;height:112px;border-radius:8px 8px 15px 15px;background:linear-gradient(90deg,#cf82a2,#f4c5d8 50%,#bd7394)}.gift-lid{position:absolute;top:37px;left:0;width:190px;height:38px;border-radius:8px;background:linear-gradient(90deg,#b96e91,#f6d1df 50%,#b96e91);transform-origin:10% 90%;transition:1s;z-index:2}.ribbon-v{position:absolute;left:82px;top:38px;bottom:0;width:25px;background:#e9c778;z-index:3}.ribbon-h{position:absolute;left:12px;right:12px;top:83px;height:18px;background:#e9c778;z-index:4}.bow{position:absolute;top:5px;left:70px;width:55px;height:38px;z-index:4}.bow:before,.bow:after{content:"";position:absolute;width:32px;height:26px;border:9px solid #e9c778;border-radius:50% 50% 10% 50%}.bow:before{left:-8px;transform:rotate(28deg)}.bow:after{right:-8px;transform:scaleX(-1) rotate(28deg)}.giftbox.open .gift-lid{transform:rotate(-35deg) translate(-22px,-48px)}.giftbox.open{animation:none}.giftbox.open:after{content:"✦ ✧ ✨";position:absolute;top:-35px;left:25px;color:#c18c43;font-size:25px;animation:sparkle .8s infinite alternate}
+.reveal{max-width:690px;margin:0 auto;max-height:0;overflow:hidden;opacity:0;transition:1.2s}.reveal.show{max-height:700px;opacity:1}.final-letter{background:#fffaf7;border:1px solid #ecd3de;border-radius:24px;padding:26px;box-shadow:var(--shadow);line-height:2.1;text-align:right}.final-letter h3{text-align:center;color:#9c6480}.edit-note{font-size:11px;color:#ae8799;text-align:center;margin-top:12px}
+.footer{text-align:center;padding:40px 20px;background:#f2d5e1;color:#956c80;font-size:12px}
+.modal{position:fixed;inset:0;background:#59394d80;backdrop-filter:blur(8px);display:none;place-items:center;padding:18px;z-index:50}.modal.show{display:grid}.modal-card{width:min(520px,100%);background:#fffaf7;border-radius:25px;padding:25px;box-shadow:0 25px 80px #39213255;animation:rise .45s both;text-align:center}.modal-card h3{color:#86556d;margin:0 0 8px}.modal-card p{font-size:14px;line-height:2;color:#947487}.choices{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px 0}.choice{border:1px solid #e8cbd8;border-radius:14px;padding:10px 14px;background:#fff;color:#8a5d72}.choice.selected{background:#f6dce7;border-color:#c77f9f}.hint{font-size:12px;color:#b08498;margin-top:10px}
+.reveal-on{opacity:0;transform:translateY(35px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.reveal-on.visible{opacity:1;transform:none}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-20px) translateX(10px)}}@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes castleFloat{50%{transform:translateY(-8px)}}@keyframes windowGlow{to{filter:brightness(1.5);box-shadow:0 0 30px #ffe6a1}}@keyframes bob{50%{transform:translateY(7px)}}@keyframes catBob{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes tail{50%{transform:rotate(48deg)}}@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}@keyframes sparkle{to{transform:scale(1.18) rotate(8deg);opacity:.65}}@keyframes giftFloat{50%{transform:translateY(-9px)}}
+@media(max-width:650px){section{padding:78px 16px}.castle-wrap{height:250px;transform:scale(.88);margin-top:-5px}.tower{height:140px}.tower.center{height:195px}.tower.right{height:165px}.floors,.chapter-list{grid-template-columns:1fr}.book-grid{gap:4px}.gem{border-radius:8px;font-size:16px}.letter-card{padding:23px 20px}.guide-row{gap:8px}.cat{transform:scale(.86)}.topbar{top:7px;left:8px;right:8px}.brand{font-size:14px}.tiny{font-size:10px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div><div class="progress" id="progress"></div>
+<nav class="topbar"><div class="brand">THE LIBRARY OF SEVEN SECRETS</div><div class="top-actions"><button class="tiny" id="soundBtn" aria-label="فعال کردن صدا">♪ صدا: خاموش</button><button class="tiny" onclick="document.getElementById('notebook').scrollIntoView({behavior:'smooth'})">کتاب اسرار ✧</button></div></nav>
+
+<header class="hero" id="home">
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="hero-inner">
+<div class="eyebrow">A WHIMSICAL STORY FOR YURAM</div>
+<div class="castle-wrap" aria-label="قلعه‌ی جادویی">
+ <div class="tower left"><div class="roof"></div><i class="window w1"></i></div>
+ <div class="tower right"><div class="roof"></div><i class="window w3"></i></div>
+ <div class="castle"><i class="window w2"></i><div class="door"></div></div>
+ <div class="tower center"><div class="roof"></div><div class="flag"></div></div>
+</div>
+<h1>کتابخانه‌ی هفت راز</h1>
+<p class="subtitle">جایی میان قصه‌ها، ستاره‌ها و کتاب‌های فراموش‌شده… هفت راز منتظرند تا تو پیدایشان کنی.</p>
+<button class="btn" onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">ورود به کتابخانه <span>✦</span></button>
+<div class="scrollhint">برای آغاز، کمی پایین‌تر بیا <span>⌄</span></div>
+</div>
+</header>
+
+<section class="intro" id="intro">
+<div class="section-inner">
+<div class="section-kicker">THE FIRST PAGE</div><h2 class="section-title reveal-on">نامه‌ای از جایی دور</h2>
+<p class="section-desc reveal-on">یک پاکت صورتی روی میز انتظار تو را می‌کشد. انگار کسی مدت‌هاست منتظر رسیدنت بوده…</p>
+<div class="letter-card reveal-on">
+<p>برای یورام،</p>
+<p>اگر این نامه به دستت رسیده، یعنی کتابخانه تو را انتخاب کرده است. در این قلعه هفت کتاب مهر و موم‌شده پنهان شده‌اند. هر کتاب رازی دارد و هر راز، تکه‌ای از حقیقتی قدیمی را آشکار می‌کند.</p>
+<p>اما پیش از آن‌که راهت را آغاز کنی، باید نگهبان کتابخانه را پیدا کنی. او بهتر از هر کسی راه را می‌شناسد…</p>
+<div class="letter-sign">با مهر و رازی ناگفته،<br>نگهبان پیشین کتابخانه</div>
+</div>
+<div class="guide-row reveal-on">
+<div class="cat" aria-label="تافی، گربه‌ی راهنما"><div class="tail"></div><div class="body"></div><div class="head"><i class="ear e1"></i><i class="ear e2"></i><i class="eye eleft"></i><i class="eye eright"></i><i class="muzzle"></i><i class="nose"></i></div><div class="collar"></div><div class="bell"></div></div>
+<div class="guide-text" id="toffeeBubble">میو! بالاخره رسیدی؟ من تافی‌ام؛ نگهبان این کتابخانه. بیا، کلی چیز برای نشان دادنت دارم!</div>
+</div>
+</div>
+</section>
+
+<section class="castle-map" id="map">
+<div class="section-inner">
+<div class="section-kicker">THE SEVEN FLOORS</div><h2 class="section-title reveal-on">تالار بزرگ کتابخانه</h2>
+<p class="section-desc reveal-on">هفت طبقه، هفت جهان و هفت کریستال. بعضی درها هنوز پنهان‌اند؛ با پیشروی در داستان، راهشان روشن می‌شود.</p>
+<div class="floors reveal-on" id="floors"></div>
+</div>
+</section>
+
+<section class="chapters" id="chapters">
+<div class="section-inner">
+<div class="section-kicker">YOUR JOURNEY</div><h2 class="section-title reveal-on">هفت کتاب مهر و موم‌شده</h2>
+<p class="section-desc reveal-on">هر فصل یک فضای تازه، یک مأموریت کوچک و یک کریستال رنگی دارد. برای شروع فصل اول، روی کتابش بزن.</p>
+<div class="chapter-list" id="chapterList"></div>
+</div>
+</section>
+
+<section class="notebook" id="notebook">
+<div class="section-inner">
+<div class="section-kicker">THE BOOK OF SECRETS</div><h2 class="section-title reveal-on">دفتر اسرار</h2>
+<p class="section-desc reveal-on">هر کریستالی که پیدا کنی، اینجا در کتاب صورتی و طلایی‌ات ثبت می‌شود.</p>
+<div class="book reveal-on"><div class="book-top">✧ THE BOOK OF SECRETS ✧</div><div class="book-grid" id="gems"></div><div class="book-note" id="bookNote">هنوز هیچ کریستالی پیدا نشده است. اولین راز منتظر توست.</div></div>
+</div>
+</section>
+
+<section class="final" id="final">
+<div class="section-inner">
+<div class="section-kicker">THE LAST SECRET</div><h2 class="section-title reveal-on">اتاقی که فقط برای تو باز می‌شود</h2>
+<p class="section-desc reveal-on">وقتی هر هفت کریستال را پیدا کنی، قفل آخرین اتاق باز خواهد شد. آن‌جا چیزی منتظر توست…</p>
+<div class="giftbox" id="gift" role="button" tabindex="0" aria-label="باز کردن جعبه‌ی هدیه" onclick="openGift()"><div class="bow"></div><div class="gift-lid"></div><div class="gift-base"></div><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+<p class="hint" id="giftHint">برای باز کردن جعبه، هر هفت کریستال را جمع کن.</p>
+<div class="reveal" id="reveal"><div class="final-letter">
+<h3>برای تو، یورام</h3>
+<p>بعضی آدم‌ها شبیه یک اتفاق ساده وارد زندگی نمی‌شوند؛ شبیه رازی‌اند که هرچه بیشتر می‌گذرد، بیشتر دلت می‌خواهد کشفش کنی.</p>
+<p>این هفت فصل، هفت بهانه بودند تا گوشه‌ای از دنیای کوچکی را که برای تو ساختم، ببینی. امیدوارم هر بار که به این کتابخانه برمی‌گردی، چیزی پیدا کنی که لبخند کوچکی روی صورتت بیاورد.</p>
+<p>و اگر روزی از خودت پرسیدی چرا این همه راه را آمده‌ای، جوابش همین‌جاست: چون بعضی آدم‌ها ارزش ساختن یک جهان تازه را دارند.</p>
+<p style="text-align:left;color:#a66d87">از طرف کسی که این کتابخانه را برای تو ساخت ✧</p>
+</div><div class="edit-note">متن این نامه را می‌توانی در فایل index.html به دلخواه خودت تغییر بدهی.</div></div>
+</div>
+</section>
+<footer class="footer">ساخته‌شده با کمی جادو، هفت راز و یک عالمه فکر برای یورام ✧</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-card"><div class="section-kicker" id="modalKicker">A LITTLE MYSTERY</div><h3 id="modalTitle">راز این فصل</h3><p id="modalText"></p><div class="choices" id="choices"></div><div class="hint" id="modalHint"></div><button class="btn secondary" onclick="closeModal()">بستن</button></div>
+</div>
+<script>
+const chapters=[
+ {title:'دروازه‌ی فراموش‌شده',en:'THE FORGOTTEN GATE',icon:'🗝️',desc:'سه نشانه‌ی پنهان را در میان نقش‌ونگارهای دروازه پیدا کن.',gem:'صورتی',color:'#e99fbd',q:'روی دروازه سه نماد دیده می‌شود. کدام نماد برای باز کردن قفل جادویی لازم است؟',opts:['ماه و ستاره','ابر و باران','برگ و شاخه'],answer:0,hint:'به نشانی که در نامه‌ی اول درخشید فکر کن.',reward:'کریستال صورتی'},
+ {title:'جنگل زمزمه‌ها',en:'THE WHISPERING FOREST',icon:'🌿',desc:'رد پنجه‌ها را دنبال کن و برگ نقره‌ای را از میان درختان بیاب.',gem:'سبز',color:'#80c9a5',q:'تافی سه ردپا پیدا کرده؛ کدام مسیر به درختی با برگ نقره‌ای می‌رسد؟',opts:['مسیر پر از خار','مسیر کنار جوی آب','مسیر تاریک'],answer:1,hint:'در جنگل، صدای آب راهنمای توست.',reward:'کریستال سبز'},
+ {title:'برج ساعت‌های خاموش',en:'THE SILENT CLOCKTOWER',icon:'⏳',desc:'چرخ‌دنده‌های ساعت را مرتب کن تا زمان دوباره به حرکت درآید.',gem:'آبی',color:'#8db9e8',q:'اگر عقربه‌ی کوتاه روی ۳ و عقربه‌ی بلند روی ۱۲ باشد، ساعت چند است؟',opts:['۱۲:۱۵','۳:۰۰','۶:۰۰'],answer:1,hint:'عقربه‌ی بلند روی دوازده یعنی دقیقه صفر.',reward:'کریستال آبی'},
+ {title:'قصر زیر آب',en:'THE SUNKEN PALACE',icon:'🫧',desc:'سنگ‌های رنگی را با هم جور کن و صندوق مرواریدی را باز کن.',gem:'فیروزه‌ای',color:'#75cfc8',q:'برای باز شدن صندوق، رنگ آسمانِ روشن زیر آب را انتخاب کن.',opts:['فیروزه‌ای','قهوه‌ای','خاکستری'],answer:0,hint:'به رنگ آب زلال و کم‌عمق فکر کن.',reward:'کریستال فیروزه‌ای'},
+ {title:'باغ آینه‌ها',en:'THE GARDEN OF MIRRORS',icon:'🪞',desc:'آینه‌ی واقعی را پیدا کن و گل شیشه‌ای را از تصویرها جدا کن.',gem:'بنفش',color:'#b49adf',q:'کدام آینه تصویر را بدون وارونه کردن چپ و راست نشان می‌دهد؟',opts:['آینه‌ی معمولی','آینه‌ی موج‌دار','آینه‌ی شکسته'],answer:0,hint:'آینه‌ی واقعی تصویر را واضح نشان می‌دهد.',reward:'کریستال بنفش'},
+ {title:'رصدخانه‌ی ستارگان',en:'THE ASTRAL OBSERVATORY',icon:'🌟',desc:'ستاره‌ها را به هم وصل کن تا صورت فلکی پنهان آشکار شود.',gem:'طلایی',color:'#dfbd66',q:'کدام ستاره در آسمان شب معمولاً برای پیدا کردن شمال کمک می‌کند؟',opts:['ستاره‌ی قطبی','شِعرای یمانی','ستاره‌ی دنباله‌دار'],answer:0,hint:'نامش هم سرنخ جهت‌یابی را در خودش دارد.',reward:'کریستال طلایی'},
+ {title:'آخرین راز',en:'THE FINAL SECRET',icon:'💌',desc:'شش کریستال را کنار هم بگذار و راه اتاق مخفی را باز کن.',gem:'سفید',color:'#e8e5ee',q:'تافی می‌پرسد: مهم‌ترین چیزی که این کتابخانه را زنده نگه داشته چیست؟',opts:['جادوی دوستی و خاطره','قفل‌های طلایی','کتاب‌های بی‌پایان'],answer:0,hint:'به تمام چیزهایی فکر کن که در این سفر پیدا کردی.',reward:'کریستال سفید'}
+];
+let found=JSON.parse(localStorage.getItem('sevenSecretsGems')||'[]');
+let active=0, selected=null, sound=false, audioCtx=null;
+const $=id=>document.getElementById(id);
+function render(){
+ $('floors').innerHTML=chapters.map((c,i)=>`<button class="floor ${i>found.length?'locked':''} ${found.includes(i)?'done':''}" onclick="goChapter(${i})"><span class="sigil">${found.includes(i)?'✦':c.icon}</span><span><strong>طبقه‌ی ${fa(i+1)} · ${c.title}</strong><small>${found.includes(i)?'کریستال پیدا شد':'برای ورود به ترتیب فصل‌ها را کامل کن'}</small></span></button>`).join('');
+ $('chapterList').innerHTML=chapters.map((c,i)=>`<article class="chapter ${i>found.length?'locked':''} reveal-on"><div class="chapter-icon">${c.icon}</div><div class="chapter-num">${c.en}</div><h3>${c.title}</h3><p>${c.desc}</p><div><span class="crystal" style="--crystal:${c.color}">${found.includes(i)?'✓':''}</span><button class="btn" onclick="goChapter(${i})">${found.includes(i)?'مرور فصل':'ورود به فصل'}</button></div></article>`).join('');
+ $('gems').innerHTML=chapters.map((c,i)=>`<div class="gem ${found.includes(i)?'found':''}" style="--gem:${c.color}" title="${c.gem}">${found.includes(i)?'✦':'◇'}</div>`).join('');
+ $('bookNote').textContent=`${fa(found.length)} از ۷ کریستال پیدا شده است. ${found.length===7?'همه‌ی رازها آشکار شده‌اند!':'هنوز رازهای دیگری در انتظار تو هستند.'}`;
+ $('giftHint').textContent=found.length===7?'همه‌ی کریستال‌ها جمع شده‌اند؛ حالا جعبه را لمس کن.':`برای باز کردن جعبه، ${fa(7-found.length)} کریستال دیگر لازم است.`;
+ if(found.length===7){$('giftHint').style.color='#9b6b40'}
+ observe();
+}
+function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function goChapter(i){
+ if(i>found.length){bubble('این در هنوز قفل است! اول رازهای قبلی را پیدا کنیم.');return}
+ active=i;const c=chapters[i];$('modalKicker').textContent=c.en;$('modalTitle').textContent=c.title;$('modalText').textContent=c.q;$('modalHint').textContent=found.includes(i)?'این کریستال را قبلاً پیدا کرده‌ای. می‌توانی فصل را دوباره مرور کنی.':c.hint;
+ $('choices').innerHTML=c.opts.map((o,j)=>`<button class="choice" onclick="answer(${j})">${o}</button>`).join('');
+ if(found.includes(i))$('modalHint').textContent='این فصل کامل شده است؛ می‌توانی دوباره معمایش را ببینی.';
+ $('modal').classList.add('show');
+}
+function answer(j){
+ const c=chapters[active];
+ if(j===c.answer){if(!found.includes(active)){found.push(active);found.sort((a,b)=>a-b);localStorage.setItem('sevenSecretsGems',JSON.stringify(found));render();}$('modalText').textContent=`آفرین! ${c.reward} را پیدا کردی. تافی از خوشحالی زنگوله‌اش را تکان می‌دهد!`;$('choices').innerHTML='<span style="font-size:34px">✧ 💎 ✧</span>';$('modalHint').textContent='';bubble('میو! می‌دونستم از پسش برمیای! یک راز دیگه روشن شد.');playTone(660,.15);setTimeout(()=>playTone(880,.2),130)}
+ else{$('modalHint').textContent='این جواب درست نیست. یک بار دیگر فکر کن؛ تافی هم دارد دنباله‌ی سرنخ را می‌گردد.';playTone(220,.12)}
+}
+function closeModal(){$('modal').classList.remove('show')}
+function bubble(t){$('toffeeBubble').textContent=t}
+function openGift(){
+ if(found.length!==7){bubble('هنوز همه‌ی کریستال‌ها رو پیدا نکردیم! بیا بقیه‌ی رازها رو هم کشف کنیم.');$('giftHint').textContent='هنوز '+fa(7-found.length)+' کریستال باقی مانده است.';return}
+ $('gift').classList.add('open');$('reveal').classList.add('show');$('giftHint').textContent='راز آخر بالاخره آشکار شد…';playTone(520,.15);setTimeout(()=>playTone(780,.2),180);$('reveal').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+function observe(){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal-on:not(.visible)').forEach(el=>io.observe(el))}
+window.addEventListener('scroll',()=>{let h=document.documentElement;let p=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;$('progress').style.width=p+'%'},{passive:true});
+$('soundBtn').addEventListener('click',()=>{sound=!sound;$('soundBtn').textContent=sound?'♪ صدا: روشن':'♪ صدا: خاموش';if(sound){playTone(523,.12);bubble('صدای کتابخانه روشن شد!') }});
+function playTone(freq,duration){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.06,audioCtx.currentTime+.02);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}}
+render();observe();
+</script>
+</body></html>
